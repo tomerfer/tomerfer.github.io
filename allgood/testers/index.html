@@ -7,7 +7,9 @@
 <meta name="description" content="הצטרפו לבודקים של הכל טוב? משפחה מחוברת באנדרואיד.">
 <meta property="og:title" content="הכל טוב? משפחה מחוברת – מצטרפים לבודקים">
 <meta property="og:description" content="השאירו שם וכתובת Gmail ותקבלו גישה לגרסת הבדיקה באנדרואיד.">
-<meta property="og:image" content="https://tomerfer.github.io/allgood/testers/img/og.jpg">
+<meta property="og:image" content="https://tomerfer.github.io/allgood/testers/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0D5F58">
@@ -55,6 +57,10 @@
   .cta:active { transform:scale(.97); }
 
   .card { background:var(--surface); border-radius:24px; padding:24px 22px; margin-bottom:16px; box-shadow:var(--shadow); }
+  .info { background:var(--soft); box-shadow:none; border:1.5px solid var(--line); }
+  .info-row { display:flex; gap:12px; align-items:flex-start; margin-top:12px; }
+  .info-row .ic { flex:none; width:40px; height:40px; border-radius:12px; background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .info-row p { margin:0; line-height:1.6; }
   .lift { margin-top:-56px; position:relative; z-index:2; }
   h2 { font-size:22px; line-height:1.3; margin:0 0 12px; }
   p { margin:0 0 10px; } .muted { color:var(--text2); }
@@ -122,7 +128,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="badge">גרסת בדיקה · אנדרואיד</span>
+    <span class="badge">גרסת בדיקה · אנדרואיד בלבד · אייפון בקרוב</span>
     <img class="app-icon" src="img/icon.png" alt="" width="96" height="96">
     <h1>הכל טוב?<small>משפחה מחוברת</small></h1>
     <p>בני משפחה משתפים זה את זה במצב הטלפון: סוללה, קליטה והאם הצלצול פועל. בכל טלפון בוחרים מה לשתף ועם מי.</p>
@@ -162,9 +168,15 @@
     <div class="feat"><div class="ic">🔒</div><b>בהסכמה</b><span>בוחרים מה לשתף, ואפשר לשנות בכל רגע</span></div>
   </div>
 
+  <section class="card info">
+    <h2>חשוב לדעת לפני שנרשמים</h2>
+    <div class="info-row"><div class="ic">📱</div><p><b>האפליקציה מותקנת בכל טלפון שמשתתף:</b> גם בטלפון שמשתף את המצב שלו וגם בטלפון שרואה אותו. לכן רשמו כאן את ה-Gmail של כל בני המשפחה שרוצים להתחבר ביניהם, לא רק את שלכם.</p></div>
+    <div class="info-row"><div class="ic">🤖</div><p><b>כרגע לאנדרואיד בלבד.</b> גרסת האייפון תצא בימים הקרובים, ואעדכן עליה בקבוצת הוואטסאפ.</p></div>
+  </section>
+
   <form class="card form-card" id="join" novalidate>
     <h2>מצטרפים לבודקים</h2>
-    <p class="muted">לוקח חצי דקה. צריך טלפון אנדרואיד. אפשר לצרף כאן גם בני משפחה נוספים, כל אחד עם ה-Gmail של הטלפון שלו.</p>
+    <p class="muted">לוקח חצי דקה. הוסיפו את כל מי שיתחבר איתכם, כל אחד עם ה-Gmail שמחובר לטלפון האנדרואיד שלו.</p>
     <div id="people"></div>
     <button type="button" class="add" id="add">+ עוד בן או בת משפחה</button>
     <div class="hint">כל כתובת צריכה להיות חשבון Google שמחובר ל-Google Play בטלפון האנדרואיד של אותו אדם.</div>
