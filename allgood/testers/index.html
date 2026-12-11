@@ -50,7 +50,7 @@
   .hero h1 { font-size:40px; line-height:1.15; margin:0; font-weight:700; }
   .hero h1 small { display:block; font-size:22px; font-weight:600; opacity:.85; margin-top:6px; }
   .hero p { font-size:18px; margin:16px auto 0; max-width:440px; opacity:.92; }
-  .cta { display:inline-block; margin-top:24px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:18px;
+  .cta { display:inline-block; margin-top:24px; background:#E06A32; color:#fff; text-decoration:none; font-weight:700; font-size:18px;
     padding:14px 34px; border-radius:999px; box-shadow:0 8px 20px rgba(224,106,50,.35); }
   .cta:active { transform:scale(.97); }
 
@@ -94,6 +94,12 @@
   button { width:100%; margin-top:22px; font:inherit; font-weight:700; font-size:18px; color:var(--on-primary); background:var(--primary); border:0; border-radius:16px; padding:15px; cursor:pointer; }
   button:disabled { opacity:.6; cursor:default; }
   .error { color:var(--error); margin-top:12px; }
+  .person { position:relative; border-top:1px solid var(--line); margin-top:18px; padding-top:4px; }
+  .person:first-child { border-top:0; margin-top:0; padding-top:0; }
+  .person-title { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-weight:700; color:var(--primary); }
+  .remove { width:auto; margin:0; padding:4px 10px; font-size:14px; font-weight:600; background:transparent; color:var(--text2); border:1px solid var(--line); border-radius:999px; }
+  .add { margin-top:16px; background:transparent; color:var(--primary); border:1.5px dashed var(--primary); font-size:16px; padding:12px; }
+  .thanks:focus { outline:none; }
 
   .thanks { text-align:center; background:linear-gradient(160deg,var(--soft),var(--surface)); }
   .thanks .big { font-size:52px; line-height:1; margin-bottom:8px; }
@@ -156,13 +162,10 @@
 
   <form class="card form-card" id="join" novalidate>
     <h2>מצטרפים לבודקים</h2>
-    <p class="muted">לוקח חצי דקה. צריך טלפון אנדרואיד.</p>
-    <label for="name">שם</label>
-    <input id="name" name="name" autocomplete="name" maxlength="80" required>
-    <label for="email">כתובת Gmail</label>
-    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@gmail.com" required>
-    <div class="hint">חשבון Google שמחובר ל-Google Play בטלפון האנדרואיד שלכם.</div>
-    <div class="warn" id="notGmail" hidden>זו לא כתובת Gmail. אפשר להמשיך רק אם זה חשבון Google שמחובר לטלפון.</div>
+    <p class="muted">לוקח חצי דקה. צריך טלפון אנדרואיד. אפשר לצרף כאן גם בני משפחה נוספים, כל אחד עם ה-Gmail של הטלפון שלו.</p>
+    <div id="people"></div>
+    <button type="button" class="add" id="add">+ עוד בן או בת משפחה</button>
+    <div class="hint">כל כתובת צריכה להיות חשבון Google שמחובר ל-Google Play בטלפון האנדרואיד של אותו אדם.</div>
     <button type="submit" id="submit">הצטרפות</button>
     <div class="error" id="error" role="alert" hidden></div>
   </form>
@@ -170,7 +173,7 @@
   <section class="card thanks" id="done" hidden tabindex="-1">
     <div class="big">🎉</div>
     <h2>תודה שהצטרפתם!</h2>
-    <p>קיבלתי את הפרטים. אוסיף אתכם לרשימת הבודקים בימים הקרובים ואעדכן אתכם כשאפשר להתקין.</p>
+    <p><span id="count">קיבלתי את הפרטים.</span> אוסיף אתכם לרשימת הבודקים בימים הקרובים ואעדכן אתכם כשאפשר להתקין.</p>
     <p>ממש שמח שאתם איתי בזה. כל הערה, קטנה או גדולה, תעזור לי לשפר.</p>
     <p class="sign">תומר</p>
   </section>
@@ -199,49 +202,113 @@
   var URL = 'https://fkwwufderwltiolhpbxx.supabase.co/rest/v1/rpc/join_testers';
   var KEY = 'sb_publishable_r69g5OYNfSgObwg50tzbSA_JXpNwhwn';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var MAX = 8;
 
   var form = document.getElementById('join');
-  var nameEl = document.getElementById('name');
-  var emailEl = document.getElementById('email');
+  var people = document.getElementById('people');
+  var addBtn = document.getElementById('add');
   var btn = document.getElementById('submit');
   var errEl = document.getElementById('error');
-  var notGmail = document.getElementById('notGmail');
   var done = document.getElementById('done');
+  var seq = 0;
 
   function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
 
-  emailEl.addEventListener('input', function () {
-    var v = emailEl.value.trim().toLowerCase();
-    notGmail.hidden = !(EMAIL_RE.test(v) && !/@(gmail|googlemail)\.com$/.test(v));
-  });
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text) e.textContent = text;
+    return e;
+  }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = nameEl.value.trim();
-    var email = emailEl.value.trim().toLowerCase();
-    if (!name) { showError('נא לכתוב שם.'); nameEl.focus(); return; }
-    if (!EMAIL_RE.test(email)) { showError('נא לכתוב כתובת Gmail תקינה.'); emailEl.focus(); return; }
-    showError('');
-    btn.disabled = true; btn.textContent = 'שולח…';
-    fetch(URL, {
+  function renumber() {
+    var rows = people.querySelectorAll('.person');
+    for (var i = 1; i < rows.length; i++) rows[i].querySelector('.t').textContent = 'בן או בת משפחה ' + i;
+    addBtn.hidden = rows.length >= MAX;
+  }
+
+  function addRow(first) {
+    var id = ++seq;
+    var row = el('div', { 'class': 'person' });
+    var title = el('div', { 'class': 'person-title' });
+    title.appendChild(el('span', { 'class': 't' }, first ? 'הפרטים שלי' : ''));
+    if (!first) {
+      var rm = el('button', { type: 'button', 'class': 'remove', 'aria-label': 'הסרה' }, 'הסרה');
+      rm.addEventListener('click', function () { row.remove(); renumber(); });
+      title.appendChild(rm);
+    }
+    row.appendChild(title);
+    row.appendChild(el('label', { 'for': 'n' + id }, 'שם'));
+    var n = el('input', { id: 'n' + id, 'class': 'name', maxlength: '60', autocomplete: first ? 'name' : 'off' });
+    row.appendChild(n);
+    row.appendChild(el('label', { 'for': 'e' + id }, 'כתובת Gmail'));
+    var e = el('input', { id: 'e' + id, 'class': 'email', type: 'email', inputmode: 'email', autocomplete: first ? 'email' : 'off',
+      autocapitalize: 'off', spellcheck: 'false', maxlength: '254', placeholder: 'name@gmail.com' });
+    row.appendChild(e);
+    var warn = el('div', { 'class': 'warn', hidden: '' }, 'זו לא כתובת Gmail. אפשר להמשיך רק אם זה חשבון Google שמחובר לטלפון.');
+    row.appendChild(warn);
+    e.addEventListener('input', function () {
+      var v = e.value.trim().toLowerCase();
+      warn.hidden = !(EMAIL_RE.test(v) && !/@(gmail|googlemail)\.com$/.test(v));
+    });
+    people.appendChild(row);
+    renumber();
+    if (!first) n.focus();
+  }
+
+  addRow(true);
+  addBtn.addEventListener('click', function () { addRow(false); });
+
+  function join(name, email) {
+    return fetch(URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: KEY },
       body: JSON.stringify({ p_name: name, p_email: email })
     }).then(function (r) { return r.ok ? r.json() : { ok: false, error: 'http' }; })
-      .then(function (res) {
-        if (res && res.ok) {
-          form.hidden = true;
-          done.hidden = false;
-          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          done.focus({ preventScroll: true });
-          return;
-        }
-        showError(res && res.error === 'bad_email' ? 'נא לכתוב כתובת Gmail תקינה.'
-          : res && res.error === 'bad_name' ? 'נא לכתוב שם קצר יותר.'
-          : 'משהו השתבש. נסו שוב בעוד כמה דקות.');
-      })
-      .catch(function () { showError('אין חיבור לאינטרנט. נסו שוב.'); })
-      .then(function () { btn.disabled = false; btn.textContent = 'הצטרפות'; });
+      .catch(function () { return { ok: false, error: 'network' }; });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var rows = [].slice.call(people.querySelectorAll('.person'));
+    var items = [], seen = {};
+    var me = rows[0].querySelector('.name').value.trim();
+    for (var i = 0; i < rows.length; i++) {
+      var nEl = rows[i].querySelector('.name'), eEl = rows[i].querySelector('.email');
+      var name = nEl.value.trim(), email = eEl.value.trim().toLowerCase();
+      if (i > 0 && !name && !email) continue; // empty extra row: ignore
+      if (!name) { showError('נא לכתוב שם.'); nEl.focus(); return; }
+      if (!EMAIL_RE.test(email)) { showError('נא לכתוב כתובת Gmail תקינה.'); eEl.focus(); return; }
+      if (seen[email]) { showError('הכתובת ' + email + ' כתובה פעמיים.'); eEl.focus(); return; }
+      seen[email] = true;
+      // Extra people are stored with who signed them up, so the list makes sense later.
+      items.push({ row: rows[i], name: i === 0 ? name : (name + ' (דרך ' + me + ')').slice(0, 80), email: email });
+    }
+    showError('');
+    btn.disabled = true; addBtn.disabled = true; btn.textContent = 'שולח…';
+    Promise.all(items.map(function (it) { return join(it.name, it.email); })).then(function (results) {
+      var failed = [];
+      results.forEach(function (res, i) {
+        if (!(res && res.ok)) failed.push({ it: items[i], res: res });
+      });
+      if (!failed.length) {
+        document.getElementById('count').textContent = items.length > 1 ? 'קיבלתי ' + items.length + ' כתובות.' : 'קיבלתי את הפרטים.';
+        form.hidden = true;
+        done.hidden = false;
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        done.focus({ preventScroll: true });
+        return;
+      }
+      // Keep only the rows that didn't go through, so trying again doesn't resend the others.
+      items.forEach(function (it, i) {
+        if (i > 0 && results[i] && results[i].ok) { it.row.remove(); }
+      });
+      renumber();
+      var f = failed[0].res || {};
+      showError(f.error === 'bad_email' ? 'הכתובת ' + failed[0].it.email + ' לא תקינה.'
+        : f.error === 'network' ? 'אין חיבור לאינטרנט. נסו שוב.'
+        : 'משהו השתבש. נסו שוב בעוד כמה דקות.');
+    }).then(function () { btn.disabled = false; addBtn.disabled = false; btn.textContent = 'הצטרפות'; });
   });
 })();
 </script>
