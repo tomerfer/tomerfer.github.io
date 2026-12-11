@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הכל טוב? – הצטרפות לבודקים</title>
+<meta name="description" content="הצטרפו לבודקים של הכל טוב? משפחה מחוברת באנדרואיד.">
+<meta property="og:title" content="הכל טוב? משפחה מחוברת – מצטרפים לבודקים">
+<meta property="og:description" content="השאירו שם וכתובת Gmail ותקבלו גישה לגרסת הבדיקה באנדרואיד.">
+<meta property="og:image" content="https://tomerfer.github.io/allgood/testers/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D5F58">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#F1F2F0; --surface:#FFFFFF; --text:#1D2321; --text2:#55605C; --line:#D5DAD7;
+    --primary:#0D5F58; --primary2:#13786E; --on-primary:#FFFFFF; --accent:#E06A32; --on-accent:#FFFFFF;
+    --soft:#E3EFEC; --error:#B3261E; --shadow:0 10px 30px rgba(13,60,55,.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#111513; --surface:#1B201E; --text:#ECEFED; --text2:#A7B0AC; --line:#38403D;
+      --primary:#5FC2B6; --primary2:#3FA597; --on-primary:#0B2A27; --accent:#F08A57; --on-accent:#2A1206;
+      --soft:#1F3330; --error:#F2B8B5; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.7 "IBM Plex Sans Hebrew", system-ui, sans-serif; -webkit-text-size-adjust:100%; }
+  img { max-width:100%; display:block; }
+  a { color:var(--primary); font-weight:600; }
+  .wrap { max-width:600px; margin:0 auto; padding:0 16px; }
+
+  /* Hero banner */
+  .hero { position:relative; overflow:hidden; color:#fff; text-align:center;
+    background:linear-gradient(160deg,#0B4F49 0%,#0D5F58 45%,#13786E 100%);
+    padding:calc(36px + env(safe-area-inset-top)) 0 84px; }
+  .hero::before, .hero::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.06); }
+  .hero::before { width:340px; height:340px; top:-140px; left:-120px; }
+  .hero::after { width:260px; height:260px; bottom:-120px; right:-80px; background:rgba(224,106,50,.18); }
+  .hero .wrap { position:relative; z-index:1; }
+  .badge { display:inline-block; font-size:14px; font-weight:600; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22);
+    padding:4px 14px; border-radius:999px; margin-bottom:18px; }
+  .app-icon { width:96px; height:96px; margin:0 auto 14px; border-radius:24px; box-shadow:0 12px 28px rgba(0,0,0,.25); }
+  .hero h1 { font-size:40px; line-height:1.15; margin:0; font-weight:700; }
+  .hero h1 small { display:block; font-size:22px; font-weight:600; opacity:.85; margin-top:6px; }
+  .hero p { font-size:18px; margin:16px auto 0; max-width:440px; opacity:.92; }
+  .cta { display:inline-block; margin-top:24px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:18px;
+    padding:14px 34px; border-radius:999px; box-shadow:0 8px 20px rgba(224,106,50,.35); }
+  .cta:active { transform:scale(.97); }
+
+  .card { background:var(--surface); border-radius:24px; padding:24px 22px; margin-bottom:16px; box-shadow:var(--shadow); }
+  .lift { margin-top:-56px; position:relative; z-index:2; }
+  h2 { font-size:22px; line-height:1.3; margin:0 0 12px; }
+  p { margin:0 0 10px; } .muted { color:var(--text2); }
+
+  /* Personal note */
+  .note { display:flex; gap:14px; align-items:flex-start; }
+  .avatar { flex:none; width:52px; height:52px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:24px;
+    display:flex; align-items:center; justify-content:center; }
+  .note h2 { margin-bottom:6px; }
+  .sign { font-weight:700; color:var(--primary); margin:4px 0 0; }
+
+  /* Screens carousel */
+  .section-title { text-align:center; margin:32px 0 14px; }
+  .section-title h2 { margin:0; } .section-title p { margin:4px 0 0; color:var(--text2); }
+  .shots { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 16px 20px; margin:0 -16px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .shots::-webkit-scrollbar { display:none; }
+  .shots img { flex:none; width:64%; max-width:240px; aspect-ratio:9/16; border-radius:20px; scroll-snap-align:center; box-shadow:var(--shadow); background:var(--soft); }
+  .swipe { text-align:center; font-size:14px; color:var(--text2); margin:-8px 0 8px; }
+
+  /* Feature tiles */
+  .features { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .feat { background:var(--surface); border-radius:20px; padding:18px 16px; box-shadow:var(--shadow); }
+  .feat .ic { width:44px; height:44px; border-radius:14px; background:var(--soft); display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:10px; }
+  .feat b { display:block; font-size:16px; line-height:1.35; }
+  .feat span { display:block; font-size:14px; line-height:1.5; color:var(--text2); margin-top:4px; }
+
+  /* Form */
+  #join { scroll-margin-top:16px; }
+  .form-card { border:2px solid var(--primary); }
+  label { display:block; font-weight:600; margin:14px 0 6px; }
+  input { width:100%; font:inherit; font-size:17px; color:var(--text); background:var(--bg); border:1.5px solid var(--line); border-radius:14px; padding:13px 14px; }
+  input:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--soft); }
+  input[type=email] { direction:ltr; text-align:left; }
+  .hint { font-size:14px; color:var(--text2); margin-top:6px; line-height:1.5; }
+  .warn { font-size:14px; color:var(--error); margin-top:6px; line-height:1.5; }
+  button { width:100%; margin-top:22px; font:inherit; font-weight:700; font-size:18px; color:var(--on-primary); background:var(--primary); border:0; border-radius:16px; padding:15px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .error { color:var(--error); margin-top:12px; }
+
+  .thanks { text-align:center; background:linear-gradient(160deg,var(--soft),var(--surface)); }
+  .thanks .big { font-size:52px; line-height:1; margin-bottom:8px; }
+
+  /* Steps */
+  .steps { list-style:none; margin:0; padding:0; counter-reset:s; }
+  .steps li { counter-increment:s; position:relative; padding-inline-start:46px; margin-bottom:16px; min-height:34px; }
+  .steps li::before { content:counter(s); position:absolute; inset-inline-start:0; top:0; width:32px; height:32px; border-radius:50%;
+    background:var(--primary); color:var(--on-primary); font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .btn-link { display:block; text-align:center; text-decoration:none; color:var(--on-accent); background:var(--accent); border-radius:16px; padding:14px; margin-top:6px; font-size:17px; }
+
+  footer { text-align:center; font-size:14px; color:var(--text2); padding:12px 0 calc(40px + env(safe-area-inset-bottom)); }
+  [hidden] { display:none !important; }
+  @media (min-width:560px) { .hero h1 { font-size:48px; } .shots img { width:220px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">גרסת בדיקה · אנדרואיד</span>
+    <img class="app-icon" src="img/icon.png" alt="" width="96" height="96">
+    <h1>הכל טוב?<small>משפחה מחוברת</small></h1>
+    <p>בני משפחה משתפים זה את זה במצב הטלפון: סוללה, קליטה והאם הצלצול פועל. בכל טלפון בוחרים מה לשתף ועם מי.</p>
+    <a class="cta" href="#join">אני רוצה להצטרף</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card lift note">
+    <div class="avatar" aria-hidden="true">ת</div>
+    <div>
+      <h2>היי, כאן תומר 👋</h2>
+      <p>בניתי את "הכל טוב?" כי רציתי דרך פשוטה ושקטה לדעת שהיקרים לי בסדר, בלי להציק ובלי לחטט: לראות שהטלפון דלוק, שיש סוללה ושהצלצול לא על שקט. וכל אחד ואחת מחליטים בעצמם מה לשתף.</p>
+      <p>לפני שהאפליקציה יוצאת לכולם, אני מחפש כמה חברים ובני משפחה שינסו אותה ויגידו לי בכנות מה עובד ומה פחות. תודה שאתם מצטרפים, זה באמת עוזר לי ❤️</p>
+      <p class="sign">תומר</p>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>ככה זה נראה</h2>
+    <p>כמה מסכים מהאפליקציה</p>
+  </div>
+  <div class="shots" id="shots">
+    <img src="img/01-family.webp" alt="מסך המשפחה: סוללה, קליטה וצלצול של כל אחד" loading="lazy" width="540" height="960">
+    <img src="img/03-ring.webp" alt="צלצול חזק גם כשהטלפון על שקט" loading="lazy" width="540" height="960">
+    <img src="img/02-reachable.webp" alt="מסך מהאפליקציה" loading="lazy" width="540" height="960">
+    <img src="img/04-call-me.webp" alt="בקשה לחזור אליך בטלפון" loading="lazy" width="540" height="960">
+    <img src="img/05-im-ok.webp" alt="לחיצה אחת על אני בסדר" loading="lazy" width="540" height="960">
+    <img src="img/06-privacy.webp" alt="בוחרים מה לשתף ועם מי" loading="lazy" width="540" height="960">
+  </div>
+  <p class="swipe">← החליקו לעוד מסכים →</p>
+
+  <div class="features">
+    <div class="feat"><div class="ic">🔋</div><b>סוללה וקליטה</b><span>רואים במבט אחד שהטלפון זמין</span></div>
+    <div class="feat"><div class="ic">🔔</div><b>צלצול חזק</b><span>גם על שקט, למי שהסכים לזה</span></div>
+    <div class="feat"><div class="ic">👍</div><b>"אני בסדר"</b><span>לחיצה אחת מההתראה</span></div>
+    <div class="feat"><div class="ic">🔒</div><b>בהסכמה</b><span>בוחרים מה לשתף, ואפשר לשנות בכל רגע</span></div>
+  </div>
+
+  <form class="card form-card" id="join" novalidate>
+    <h2>מצטרפים לבודקים</h2>
+    <p class="muted">לוקח חצי דקה. צריך טלפון אנדרואיד.</p>
+    <label for="name">שם</label>
+    <input id="name" name="name" autocomplete="name" maxlength="80" required>
+    <label for="email">כתובת Gmail</label>
+    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@gmail.com" required>
+    <div class="hint">חשבון Google שמחובר ל-Google Play בטלפון האנדרואיד שלכם.</div>
+    <div class="warn" id="notGmail" hidden>זו לא כתובת Gmail. אפשר להמשיך רק אם זה חשבון Google שמחובר לטלפון.</div>
+    <button type="submit" id="submit">הצטרפות</button>
+    <div class="error" id="error" role="alert" hidden></div>
+  </form>
+
+  <section class="card thanks" id="done" hidden tabindex="-1">
+    <div class="big">🎉</div>
+    <h2>תודה שהצטרפתם!</h2>
+    <p>קיבלתי את הפרטים. אוסיף אתכם לרשימת הבודקים בימים הקרובים ואעדכן אתכם כשאפשר להתקין.</p>
+    <p>ממש שמח שאתם איתי בזה. כל הערה, קטנה או גדולה, תעזור לי לשפר.</p>
+    <p class="sign">תומר</p>
+  </section>
+
+  <section class="card">
+    <h2>מה קורה אחר כך</h2>
+    <ol class="steps">
+      <li>אני מוסיף את כתובת ה-Gmail שלכם לרשימת הבודקים ב-Google Play ומעדכן אתכם.</li>
+      <li>אחרי העדכון, פותחים בטלפון האנדרואיד את קישור הבדיקה ולוחצים "Accept invite" (להצטרף).</li>
+      <li>משם עוברים ל-Google Play ומתקינים את האפליקציה כרגיל.</li>
+    </ol>
+    <a class="btn-link" href="https://play.google.com/apps/internaltest/4700635825664889717">לקישור הבדיקה</a>
+    <p class="hint">הקישור עובד רק אחרי שאוסיף אתכם. אם מופיעה שגיאה, נסו שוב מאוחר יותר ודאו שב-Play אתם מחוברים לאותו חשבון Gmail.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  הכתובת משמשת רק כדי לצרף אתכם לבדיקות.<br>
+  שאלות: <a href="mailto:tomerfer@gmail.com">tomerfer@gmail.com</a> · <a href="../privacy.html">מדיניות פרטיות</a>
+</footer>
+
+<script>
+(function () {
+  // Public publishable key (the same one the app ships with). It can only call join_testers();
+  // the sign-ups table itself is not readable with it.
+  var URL = 'https://fkwwufderwltiolhpbxx.supabase.co/rest/v1/rpc/join_testers';
+  var KEY = 'sb_publishable_r69g5OYNfSgObwg50tzbSA_JXpNwhwn';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var form = document.getElementById('join');
+  var nameEl = document.getElementById('name');
+  var emailEl = document.getElementById('email');
+  var btn = document.getElementById('submit');
+  var errEl = document.getElementById('error');
+  var notGmail = document.getElementById('notGmail');
+  var done = document.getElementById('done');
+
+  function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
+
+  emailEl.addEventListener('input', function () {
+    var v = emailEl.value.trim().toLowerCase();
+    notGmail.hidden = !(EMAIL_RE.test(v) && !/@(gmail|googlemail)\.com$/.test(v));
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = nameEl.value.trim();
+    var email = emailEl.value.trim().toLowerCase();
+    if (!name) { showError('נא לכתוב שם.'); nameEl.focus(); return; }
+    if (!EMAIL_RE.test(email)) { showError('נא לכתוב כתובת Gmail תקינה.'); emailEl.focus(); return; }
+    showError('');
+    btn.disabled = true; btn.textContent = 'שולח…';
+    fetch(URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY },
+      body: JSON.stringify({ p_name: name, p_email: email })
+    }).then(function (r) { return r.ok ? r.json() : { ok: false, error: 'http' }; })
+      .then(function (res) {
+        if (res && res.ok) {
+          form.hidden = true;
+          done.hidden = false;
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          done.focus({ preventScroll: true });
+          return;
+        }
+        showError(res && res.error === 'bad_email' ? 'נא לכתוב כתובת Gmail תקינה.'
+          : res && res.error === 'bad_name' ? 'נא לכתוב שם קצר יותר.'
+          : 'משהו השתבש. נסו שוב בעוד כמה דקות.');
+      })
+      .catch(function () { showError('אין חיבור לאינטרנט. נסו שוב.'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'הצטרפות'; });
+  });
+})();
+</script>
+</body>
+</html>
